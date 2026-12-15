@@ -1,0 +1,266 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\cyl}{\mathcal C}
+\newcommand{\dd}{\,d}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{Strong unique continuation under a ball mass bound\\
+\large A negative-norm Carleman estimate and its many-body application}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove strong and positive-measure unique continuation for local energy
+solutions when the absolute potential has mass $O(s^{n-3/2})$ on balls
+of radius $s$ in dimension $n\ge2$. This gives the full one-dimensional
+many-particle assertion for locally integrable pair and external potentials,
+and includes the weak $L^{2d/3}$ endpoint in physical dimension $d\ge2$,
+independently of particle number. The argument uses a first-order factorization
+on the logarithmic cylinder. It does not settle general infinitesimal form
+boundedness in higher physical dimensions.
+\end{abstract}
+
+\section{Statement and application}
+\begin{theorem}\label{main}
+Let $\Omega\subset\R^n$ be open and connected, $n\ge2$. Suppose $V$ is
+measurable and for each compact $K\subset\Omega$ there are $M,s_0>0$ with
+\begin{equation}\label{mass}
+ \int_{B_s(y)}|V|\dd x\le M s^{n-3/2}\qquad(y\in K,\quad 0<s<s_0),
+\end{equation}
+where $s_0$ is small enough that the balls lie in $\Omega$.
+Let $u\in H^1_{\loc}(\Omega)$ solve $\Delta u=Vu$ distributionally.
+If $u$ vanishes on a set of positive measure, or if at some $y\in\Omega$
+\begin{equation}\label{flat}
+ \int_{B_s(y)}|u|^2\dd x=O_m(s^m)\quad\text{for every }m>0,
+\end{equation}
+then $u=0$ almost everywhere. Complex solutions are allowed.
+\end{theorem}
+
+\begin{corollary}\label{many}
+For the Hamiltonian
+\[
+ -\tfrac12\Delta_X+\sum_j v(x_j)+\sum_{j<k} w(x_j-x_k),
+ \qquad X\in\R^{dN},
+\]
+the conclusion holds for every $N$ and every weak $H^1$ eigenfunction if
+$v,w\in L^1_{\loc}(\R)$ for $d=1$, or if $|v|+|w|$ satisfies
+\eqref{mass} in dimension $d\ge2$. In particular it holds in the latter
+dimensions for $v,w\in L^{2d/3,\infty}_{\loc}$ (weak Lebesgue space).
+For $d=1$ this covers the whole infinitesimal form-bound hypothesis.
+\end{corollary}
+\begin{proof}
+Set $n=dN$ and take $V$ to be twice the summed potential minus twice
+the eigenvalue. For each term an orthogonal change of variables puts its
+argument in the form $a z$, with $z$ the first $d$ coordinates and
+$a=1$ or $\sqrt2$. Slicing a ball gives the bound
+\[
+ C s^{n-d}a^{-d}\int_{B_{as}(az_0)}|f|,\qquad f=v\text{ or }w,
+\]
+with $z_0$ the projected center. This is locally uniformly $O(s^{n-3/2})$
+for $d\ge2$ and $O(s^{n-1})$ for $d=1$. Constants pose no problem.
+For $p=2d/3>1$, integration of the distribution function bounded by
+$\min(|B|,\|f\|_{p,\infty}^p t^{-p})$ on a compact neighborhood gives
+$\int_B|f|\le C_p\|f\|_{p,\infty}|B|^{1-1/p}$.
+An absolute form bound implies local integrability by testing cutoffs.
+For even $w$, the operator form commutes with particle permutations;
+against an antisymmetric solution each test can therefore be replaced by
+its antisymmetric projection, giving the full weak equation.
+If $n=1$, $u$ is locally continuous and $u''=Vu\in L^1_{\loc}$, so $u$
+is $C^1$ with locally absolutely continuous derivative. Accumulating zeros
+give zero Cauchy data, as does \eqref{flat} by first-order expansion.
+Gronwall applied to $(u,u')$ finishes this case.
+\end{proof}
+
+Garrigue's many-body $L^p$ result \cite{G,G2} assumes
+$p>\max(2,2d/3)$. Here the potential is paired with two energy functions
+rather than estimated as an $L^2$ forcing term. For example, the truncated
+power $|x|^{-3/2}\mathbf1_{|x|<1}$ is included for every $d\ge2$ but is
+not locally in strong $L^{2d/3}$ at zero. The form-bound question is
+discussed in \cite[Appendix A.1, (92)]{LLS}. The density criterion in
+\cite{C} concerns a different conclusion, not nodal sets of arbitrary
+many-body eigenfunctions.
+
+\section{A trace bound and density points}
+\begin{lemma}\label{trace}
+Suppose a positive measure $\mu$ has $\mu(B_s(x))\le A s^{n-3/2}$ for
+$0<s\le h\le1$ at all centers. For smooth compactly supported $f$,
+\begin{equation}\label{tr}
+ \|f\|_{L^2(\mu)}\le C\sqrt A\big(h^{-3/4}\|f\|_2+
+ h^{1/4}\|\nabla f\|_2\big).
+\end{equation}
+The estimate applies in Euclidean space and on
+$\cyl=\R\times S^{n-1}$ with product metric (for $h$ below a fixed
+geometric constant), and extends by density to $H^1$.
+\end{lemma}
+\begin{proof}
+Write $P_s$ for ball averaging with respect to volume. Jensen and Fubini
+give $\|P_s g\|_{L^2(\mu)}\le C\sqrt A s^{-3/4}\|g\|_2$.
+The ball $L^1$ Poincar\'e inequality gives
+$|P_{s/2}f-P_sf|\le Cs P_s|\nabla f|$. Both volume comparison and this
+inequality are uniform on the cylinder by normal coordinates on small
+balls. Telescope from $h$ to zero; $\sum_{j\ge0}(2^{-j}h)^{1/4}$ converges.
+For absolutely continuous measures the extension agrees with the usual
+representative by subsequence convergence.
+\end{proof}
+
+On compact subdomains restrict $|V|\dd x$ to a slightly larger compact
+neighborhood, so all small balls meeting it have centers in a fixed
+compact set. Squaring \eqref{tr} and choosing $h$ small gives
+$\int |V||f|^2\le\epsilon\|\nabla f\|_2^2+C_\epsilon\|f\|_2^2$
+for tests in the subdomain. In particular the weak equation extends to
+compactly supported energy tests. Testing with $\eta^2 u$ for real cutoffs
+and taking real parts gives
+\[
+ \|\nabla(\eta u)\|_2^2\le\int |V||\eta u|^2+\int|\nabla\eta|^2|u|^2.
+\]
+Absorption and standard cutoffs yield locally uniformly for small $s$
+\begin{equation}\label{cacc}
+ \int_{B_s}|\nabla u|^2\le Cs^{-2}\int_{B_{2s}}|u|^2.
+\end{equation}
+At a density point of the zero set let $\delta_s$ be the fraction of
+$B_s$ where $u\ne0$, and $F(s)=\int_{B_s}|u|^2$. H\"older and the scaled
+$H^1(B_1)\hookrightarrow L^q(B_1)$ inequality ($q=2n/(n-2)$ for $n>2$,
+$q=4$ otherwise) give
+\[
+ F(s)\le C\delta_s^{1-2/q}\left(F(s)+s^2\int_{B_s}|\nabla u|^2\right)
+ \le C'\delta_s^{1-2/q} F(2s).
+\]
+For each $m$ the last coefficient is eventually below $2^{-m}$, proving
+\eqref{flat} by dyadic iteration. This reduction uses only the local
+infinitesimal form bound.
+
+\section{A cylinder estimate in the energy dual}
+Translate the chosen point to zero. Put $r=e^{-t}$, $b=(n-2)/2$,
+$U(t,\omega)=r^b u(r\omega)$, and $A=(-\Delta_{S^{n-1}}+b^2)^{1/2}$.
+The polar Laplacian gives, on finite annuli, in distributions,
+\[
+ (\partial_t^2-A^2)U=r^{b+2}\Delta u=QU,\qquad Q=r^2 V(r\omega).
+\]
+For $\tau\ge1$ define the full-cylinder norm
+\[
+ \|f\|_{1,\tau}^2=\|\partial_t f\|_2^2+\|Af\|_2^2+\tau^2\|f\|_2^2,
+\]
+and denote its dual norm under volume pairing by $\|\cdot\|_{-1,\tau}$.
+Use $\phi(t)=t+e^{-t/2}$ for $t>0$, $\rho=e^{-t/4}$, and
+$P_\tau=e^{\tau\phi}(\partial_t^2-A^2)e^{-\tau\phi}$.
+
+\begin{lemma}\label{car}
+For $f\in H^1$ compactly supported in $t>0$,
+\begin{equation}\label{free}
+ \tau^{-1/2}\|\rho f\|_{1,\tau}\le C\|P_\tau f\|_{-1,\tau}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+First take smooth functions with finitely many spherical modes. Extend
+$\phi'$ to $t\le0$ by $1/2$, and set $q=\tau\phi'$. Thus
+$\tau/2\le q\le\tau$. Write $g=(\partial_t-q+A)f$;
+then $P_\tau f=(\partial_t-q-A)g$.
+On a mode of eigenvalue $a\ge0$ for $A$, solve
+$(-\partial_t-q-a)z=g_a$ by
+\[
+ z(t)=-\int_{-\infty}^t\exp\left(-\int_s^t(q(v)+a)\dd v\right)g_a(s)\dd s.
+\]
+Convolution domination gives $(\tau/2+a)\|z\|_2\le\|g_a\|_2$,
+and the equation bounds $\|z'\|_2\le3\|g_a\|_2$. Summing the modes gives
+an adjoint test $Z$ with $\|Z\|_{1,\tau}\le C\|g\|_2$. Pairing against it
+yields $\|g\|_2^2=\langle P_\tau f,Z\rangle$, hence
+$\|g\|_2\le C\|P_\tau f\|_{-1,\tau}$.
+
+For the other factor, integration by parts gives the exact identity
+\[
+ \|g\|_2^2=\|\partial_t f\|_2^2+\|(A-q)f\|_2^2+
+ \tfrac\tau4\|\rho f\|_2^2.
+\]
+Indeed the cross term from $A$ integrates to zero and $q'=\tau\rho^2/4$
+on the support. Now $\|A(\rho f)\|_2\le\|(A-q)f\|_2+\tau\|\rho f\|_2$
+and $|\rho'|=\rho/4$. This proves \eqref{free}. Approximation in $H^1$
+on a fixed compact $t$ interval proves the general case since the
+conjugated operator is continuous there into $H^{-1}$ for fixed $\tau$.
+\end{proof}
+
+\section{Absorption and removal of the puncture}
+For large $T$ define $\mu=\mathbf1_{t>T}|Q|\rho^{-1}\dd t\dd\omega$.
+On a cylinder ball of radius $s\le c$ centered at $(t_0,\omega_0)$
+meeting this tail, $r$ is comparable to $r_0=e^{-t_0}$ and the image
+lies in $B_{Cr_0s}(r_0\omega_0)$. Since $\dd x=r^n\dd t\dd\omega$,
+\begin{equation}\label{transfer}
+ \mu(B_s)\le C M r_0^{2-1/4-n}(r_0s)^{n-3/2}
+ \le C M e^{-T/4}s^{n-3/2}.
+\end{equation}
+Here $c$ is a fixed small geometric constant; $T$ ensures all physical
+balls lie in the neighborhood of \eqref{mass}. Apply Lemma~\ref{trace}
+with $h=1/\tau\le c$ to both factors. For $f$ supported compactly in
+$t>T$ and any energy test $z$,
+\[
+ |\langle Qf,z\rangle|\le\|\rho f\|_{L^2(\mu)}\|z\|_{L^2(\mu)}
+ \le CM e^{-T/4}\tau^{-1/2}\|\rho f\|_{1,\tau}\|z\|_{1,\tau}.
+\]
+Thus increasing $T$ independently of $\tau$ gives
+\begin{equation}\label{pert}
+ \tau^{-1/2}\|\rho f\|_{1,\tau}\le C\|(P_\tau-Q)f\|_{-1,\tau}.
+\end{equation}
+The choice is uniform as the translated origin varies over a compact
+subset of $\Omega$.
+
+Let $\chi$ rise smoothly from zero to one on $[T+1,T+2]$ and let
+$\theta_L$ fall smoothly from one to zero on $[L,L+1]$, $L>T+3$,
+using fixed translated profiles. Take $f=e^{\tau\phi}\chi\theta_L U$.
+The right-hand forcing in \eqref{pert} is exactly
+\[
+ e^{\tau\phi}\big(2(\chi\theta_L)'\partial_t U+(\chi\theta_L)''U\big).
+\]
+Its dual norm is at most $\tau^{-1}$ times its $L^2$ norm. On the inner
+transition strip, change of variables and \eqref{cacc} give
+\[
+ \int_L^{L+1}\!\!\int_{S^{n-1}}(|U|^2+|\partial_t U|^2)\dd\omega\dd t
+ \le C e^{2L} F(2e^{-L}).
+\]
+By \eqref{flat} this contribution tends to zero even after weighting,
+for each fixed $\tau$. Restrict the left side to its mass term on
+$T+3<t<L$ and let $L\to\infty$. Monotonicity of $\phi$ gives
+\[
+ \tau^{1/2}e^{\tau\phi(T+3)}\|\rho U\|_{L^2(t>T+3)}
+ \le C_{u,T}\tau^{-1}e^{\tau\phi(T+2)}.
+\]
+Letting $\tau\to\infty$ proves vanishing in $B_{e^{-T-3}}$. The set of
+points with a zero neighborhood is now nonempty and open. It is relatively
+closed: along a convergent sequence of such points with interior limit,
+each satisfies \eqref{flat} and the radii just obtained are uniformly
+positive. Connectedness proves Theorem~\ref{main}.
+
+\section{Limit of the result}
+For $d\ge3$ the potential
+$\mathbf1_{0<|x|<1/2}|x|^{-2}/\log(e/|x|)$ has infinitesimal form bound
+by Hardy's inequality on the small-radius part and boundedness elsewhere.
+Its mass on $B_s$ is at least $c s^{d-2}/\log(e/s)$ by the outer half
+annulus, violating \eqref{mass}. For $d=2$, the truncated power
+$|x|^{-7/4}$ likewise fails \eqref{mass} but has infinitesimal form bound
+by H\"older, $H^1\hookrightarrow L^{2p/(p-1)}$ and truncation in
+$L^p$, $1<p<8/7$. These examples separate hypotheses, not conclusions.
+With only an infinitesimal form estimate the multiplier norm from
+$H^1_\tau$ to its dual need not have the $\tau^{-1/2}$ decay used here:
+on a fixed annulus containing a translated power singularity of exponent
+$7/4$, tests localized to radius $1/\tau$ about it give a quotient of
+order $\tau^{-1/4}$ by scaling. This is an obstruction to this absorption
+argument, not a counterexample to continuation.
+
+\begin{thebibliography}{9}
+\bibitem{G} L. Garrigue, Unique continuation for many-body Schr\"odinger
+operators and the Hohenberg--Kohn theorem, arXiv:1804.07564v7.
+\bibitem{G2} L. Garrigue, Unique continuation for many-body Schr\"odinger
+operators and the Hohenberg--Kohn theorem. II. The Pauli Hamiltonian,
+arXiv:1901.03207.
+\bibitem{LLS} M. Lewin, E. H. Lieb and R. Seiringer, Universal functionals
+in density functional theory, arXiv:1912.10424v4.
+\bibitem{C} T. Carvalho Corso, A maximal Hohenberg--Kohn theorem for
+non-interacting systems via potential theory, arXiv:2607.12852v3.
+\end{thebibliography}
+\end{document}
